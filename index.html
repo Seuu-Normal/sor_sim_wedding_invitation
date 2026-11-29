@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ធៀបការ ស័រ & ស៊ីម</title>
+    <meta property="og:title" content="ធៀបការ ស័រ & ស៊ីម">
+    <meta property="og:image" content="https://YOUR-DOMAIN/og.jpg"><!-- 1200x630, absolute URL -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Moul&family=Moulpali&family=Kantumruy+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Pinyon+Script&display=swap">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --blue: #4682b4;
+            --blue-d: #F0F0F0;
+            --cream: #f0f0f0;
+            --ink: #09131d;
+            --gold: #cfd6df;
+            --foil: linear-gradient(105deg, #6b7480 0%, #c9d0d8 12%, #ffffff 24%, #8a939f 38%, #4f5865 50%, #aeb6c1 62%, #ffffff 74%, #9aa3af 88%, #d5dae1 100%);
+            --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: auto
+        }
+
+        body {
+            background: var(--ink);
+            color: var(--cream);
+            font: 300 15px/1.9 'Kantumruy Pro', sans-serif;
+            overflow-x: hidden
+        }
+
+        body.lock {
+            overflow: hidden;
+            height: 100svh
+        }
+
+        .foil {
+            background: var(--foil);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            padding: .3em .15em .2em;
+            line-height: 1.8;
+            display: inline-block
+        }
+
+        .shimmer {
+            animation: sh 6s linear infinite
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -220% 0
+            }
+        }
+
+        .foil:not(.shimmer) {
+            filter: drop-shadow(0 1px 1.5px #0007)
+        }
+
+        h2 {
+            font: 400 clamp(17px, 4.6vw, 26px)/1.9 'Moul';
+            text-align: center;
+            padding-bottom: .4em
+        }
+
+        section {
+            position: relative;
+            padding: clamp(60px, 12svh, 110px) 7vw;
+            text-align: center;
+            overflow: hidden
+        }
+
+        .paper {
+            background: var(--grain), var(--olive)
+        }
+
+        .dark {
+            background: var(--grain), var(--ink)
+        }
+
+        .cream {
+            background: var(--grain), #f0f0f0;
+            color: #1d3a55;
+        }
+
+        .ph {
+            background: linear-gradient(160deg, #2a4d6e, #0f2335);
+            background-size: cover;
+            background-position: center;
+            display: grid;
+            place-items: center;
+            color: #9db8c9;
+            font-size: 12px
+        }
+
+        /* envelope */
+        #env {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5svh;
+            z-index: 50;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 40%, #1d3b57 0%, #09131d 75%)
+        }
+
+        #env h1 {
+            font: 400 clamp(15px, 4.6vw, 24px)/1.8 'Moul';
+            text-align: center;
+            padding: 0 6vw
+        }
+
+        #env h1 small {
+            display: block;
+            font: italic 500 clamp(15px, 4vw, 20px)/1.3 'Cormorant Garamond';
+            color: #f0f0f0
+        }
+
+        .scene {
+            perspective: 1300px;
+            width: 100%;
+            display: grid;
+            place-items: center
+        }
+
+        .float {
+            width: min(88vw, 440px)
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.45;
+            transform-style: preserve-3d
+        }
+
+        .stage>* {
+            position: absolute
+        }
+
+        .back {
+            inset: 0;
+            background: var(--grain), var(--olive-d);
+            border-radius: 5px;
+            box-shadow: 0 30px 50px -10px #000c;
+            z-index: 1
+        }
+
+        .card {
+            left: 5%;
+            right: 5%;
+            top: 5%;
+            bottom: 5%;
+            background: var(--grain), var(--cream);
+            z-index: 2;
+            border-radius: 3px;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            box-shadow: 0 2px 8px #0005;
+            color: #6b6238;
+            outline: 1px solid #cfd6df66;
+            outline-offset: -7px;
+            font-size: clamp(9px, 2.6vw, 12px)
+        }
+
+        .card .lw {
+            width: 62%
+        }
+
+        .pk {
+            z-index: 3;
+            inset: 0;
+            pointer-events: none
+        }
+
+        .pk i {
+            position: absolute;
+            display: block
+        }
+
+        .pk .l {
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 53%;
+            clip-path: polygon(0 0, 100% 52%, 0 100%);
+            background: var(--grain), linear-gradient(100deg, #4d5530, #5a6238)
+        }
+
+        .pk .r {
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 53%;
+            clip-path: polygon(100% 0, 0 52%, 100% 100%);
+            background: var(--grain), linear-gradient(260deg, #4d5530, #626b3e)
+        }
+
+        .pk .b {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 62%;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            background: var(--grain), linear-gradient(180deg, #667043, #555d34)
+        }
+
+        .flap {
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 60%;
+            transform-origin: 50% 0;
+            transform-style: preserve-3d;
+            z-index: 4
+        }
+
+        .flap>div {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            clip-path: polygon(0 0, 100% 0, 50% 100%)
+        }
+
+        .ff {
+            background: var(--grain), linear-gradient(180deg, #646e40, #566033)
+        }
+
+        .fb {
+            transform: rotateX(180deg);
+            background: var(--grain), #e6d9b6
+        }
+
+        .ff .lw {
+            position: absolute;
+            left: 32%;
+            width: 36%;
+            top: 2%
+        }
+
+        .ff .foil {
+            padding: .2em .1em .1em;
+            line-height: 1.5
+        }
+
+        .fsh {
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 60%;
+            z-index: 3;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            background: linear-gradient(180deg, #0000, #0007);
+            transform: translateY(5%);
+            filter: blur(5px);
+            pointer-events: none
+        }
+
+        .seal {
+            z-index: 6;
+            left: 50%;
+            top: 58%;
+            width: 17%;
+            aspect-ratio: 1;
+            margin: -8.5% 0 0 -8.5%;
+            cursor: pointer;
+            border: 0;
+            padding: 0;
+            background: none;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        .seal b {
+            position: absolute;
+            inset: 0;
+            border-radius: 48% 52% 55% 45%/52% 46% 54% 48%;
+            background: radial-gradient(circle at 34% 28%, #fff3c4 0, #e0bd68 18%, #b58a36 52%, #7d5a1c 100%);
+            box-shadow: 0 6px 10px #0009, inset 0 -3px 5px #5a3d0e99, inset 0 2px 3px #fff8
+        }
+
+        .seal svg {
+            position: absolute;
+            inset: 20%;
+            width: 60%;
+            height: 60%
+        }
+
+        .hint {
+            font-size: clamp(12px, 3.2vw, 14px);
+            color: #f0f0f0;
+            animation: pulse 2.4s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .35
+            }
+        }
+
+        #enter {
+            background: none;
+            border: 1px solid var(--gold);
+            color: #f0f0f0;
+            border-radius: 99px;
+            padding: 12px 38px;
+            font: 400 clamp(15px, 4vw, 18px)/1.8 'Moul';
+            cursor: pointer;
+            animation: pulse 2.4s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        #veil {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60
+        }
+
+        /* logo */
+        .lw {
+            container-type: inline-size;
+            width: 100%
+        }
+
+        .logo {
+            display: grid;
+            font-family: 'Moulpali';
+            font-size: 10.5cqw
+        }
+
+        .logo .a {
+            justify-self: start
+        }
+
+        .logo .b {
+            justify-self: end
+        }
+
+        .logo .n {
+            white-space: nowrap
+        }
+
+        .logo .fl {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: -.1em 0
+        }
+
+        .logo .fl * {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.3;
+            stroke-linecap: round
+        }
+
+        .logo .fl .hr {
+            fill: var(--gold);
+            stroke: none
+        }
+
+        .card .logo .fl * {
+            stroke: #8f98a4
+        }
+
+        .card .logo .fl .hr {
+            fill: #8f98a4
+        }
+
+        /* top bar */
+        #bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: background .4s
+        }
+
+        #bar.on {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        #bar.sc {
+            background: linear-gradient(#0e1009f2, #0e100900)
+        }
+
+        #bar .nm {
+            font: 14px/1.8 'Moulpali'
+        }
+
+        #bar div {
+            display: flex;
+            gap: 8px
+        }
+
+        #bar button {
+            background: #0006;
+            color: var(--cream);
+            border: 1px solid #cfd6df88;
+            border-radius: 99px;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            font: 400 12px 'Kantumruy Pro';
+            cursor: pointer
+        }
+
+        /* cover */
+        #cover {
+            height: 100svh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            padding: clamp(46px, 7svh, 64px) 6vw clamp(12px, 2.5svh, 24px);
+            background: radial-gradient(ellipse at 50% 30%, #1f4262, #07111b 70%)
+        }
+
+        .corner {
+            position: absolute;
+            width: clamp(56px, 16vw, 110px);
+            height: auto;
+            opacity: .9
+        }
+
+        .corner * {
+            fill: none;
+            stroke: #cfd6df;
+            stroke-width: 1.2;
+            stroke-linecap: round
+        }
+
+        .c1 {
+            top: 44px;
+            left: 10px
+        }
+
+        .c2 {
+            top: 44px;
+            right: 10px
+        }
+
+        .c3 {
+            bottom: 10px;
+            left: 10px
+        }
+
+        .c4 {
+            bottom: 10px;
+            right: 10px
+        }
+
+        .crest {
+            width: clamp(28px, 5svh, 44px)
+        }
+
+        .crest * {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.4;
+            stroke-linecap: round
+        }
+
+        .t1 {
+            font: 400 clamp(14px, 3.8vw, 22px)/1.8 'Moul'
+        }
+
+        .gn {
+            font: 400 clamp(18px, 5.2vw, 28px)/1.7 'Moul';
+            max-width: 84vw;
+            overflow-wrap: anywhere
+        }
+
+        .gb {
+            border-top: 1px solid #cfd6df88;
+            border-bottom: 1px solid #cfd6df88;
+            padding: .3em 6vw;
+            max-width: 92vw
+        }
+
+        .gi {
+            color: #f0f0f0;
+            font-size: clamp(13px, 3.4vw, 17px)
+        }
+
+        .gn:empty,
+        #guest2:empty {
+            display: none
+        }
+
+        #guest2 {
+            display: block;
+            font-weight: 600;
+            margin-top: .2em
+        }
+
+        .t1s {
+            font: italic 500 clamp(13px, 3.2vw, 17px)/1.3 'Cormorant Garamond';
+            color: #f0f0f0
+        }
+
+        #cover .lw {
+            width: min(74vw, 320px, 30svh)
+        }
+
+        .en {
+            font: 400 clamp(22px, 5.5svh, 40px)/1.2 'Pinyon Script';
+            color: #f0f0f0
+        }
+
+        .date {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            align-items: center;
+            justify-content: center
+        }
+
+        .date div {
+            padding: 0 clamp(10px, 3.2vw, 22px);
+            border-left: 1px solid #cfd6df88
+        }
+
+        .date div:first-child {
+            border: 0
+        }
+
+        .date small {
+            display: block;
+            font-size: clamp(10px, 2.6vw, 13px);
+            color: #f0f0f0
+        }
+
+        .date strong {
+            font: 400 clamp(15px, 4.4vw, 24px)/1.8 'Moul';
+            color: #f0f0f0
+        }
+
+        .scroll::after {
+            content: "";
+            display: block;
+            width: 1px;
+            height: 12px;
+            margin: 4px auto 0;
+            background: linear-gradient(var(--gold), #0000)
+        }
+
+        /* invitation / couple */
+        .arch {
+            width: min(62vw, 260px);
+            aspect-ratio: 3/4;
+            margin: 18px auto;
+            border-radius: 50% 50% 4px 4px/38% 38% 4px 4px;
+            outline: 1px solid var(--gold);
+            outline-offset: 6px
+        }
+
+        .par {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            max-width: 560px;
+            margin: 26px auto 0
+        }
+
+        .par h3 {
+            font: 400 13px/1.9 'Moul';
+            color: var(--gold)
+        }
+
+        .words {
+            max-width: 440px;
+            margin: 0 auto
+        }
+
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 620px;
+            margin: 0 auto
+        }
+
+        .frame {
+            aspect-ratio: 4/5;
+            border-radius: 18% 18% 18% 18%/14%;
+            outline: 1px solid var(--gold);
+            outline-offset: 6px;
+            margin-bottom: 14px
+        }
+
+        .nmk {
+            font: 400 clamp(15px, 4.4vw, 22px)/1.8 'Moulpali'
+        }
+
+        /* countdown */
+        #cd {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 4vw, 28px);
+            position: relative
+        }
+
+        #cd b {
+            display: block;
+            font: 400 clamp(24px, 8vw, 44px)/1.8 'Moul'
+        }
+
+        #cd small {
+            color: #f0f0f0
+        }
+
+        .mq {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            opacity: .08;
+            font: 400 clamp(60px, 18vw, 150px) 'Moul';
+            pointer-events: none
+        }
+
+        .mq span {
+            animation: mq 60s linear infinite;
+            padding-right: 1em
+        }
+
+        @keyframes mq {
+            to {
+                transform: translateX(-100%)
+            }
+        }
+
+        /* programme */
+        .pg {
+            position: relative;
+            max-width: 460px;
+            margin: 30px auto 0;
+            text-align: left;
+            padding-left: 56px
+        }
+
+        .thread {
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffffff22
+        }
+
+        .thread i {
+            position: absolute;
+            inset: 0;
+            background: var(--foil);
+            transform-origin: top;
+            transform: scaleY(0)
+        }
+
+        .it {
+            position: relative;
+            padding: 0 0 38px
+        }
+
+        .it .ic {
+            position: absolute;
+            left: -56px;
+            top: 2px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--olive-d);
+            display: grid;
+            place-items: center;
+            opacity: .5;
+            transition: .5s
+        }
+
+        .it .ic svg {
+            width: 26px
+        }
+
+        .it .ic path,
+        .it .ic circle {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.6;
+            stroke-linecap: round
+        }
+
+        .it.on .ic {
+            opacity: 1;
+            box-shadow: 0 0 18px #cfd6df88
+        }
+
+        .it b {
+            font: 400 15px/1.9 'Moul';
+            color: #f0f0f0;
+            display: block
+        }
+
+        /* story */
+        #story {
+            padding: 0;
+            height: 100svh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(#e6eef6, #a9c3dc)
+        }
+
+        #story h2 {
+            position: absolute;
+            top: 12svh;
+            left: 0;
+            right: 0;
+            color: #1f2230
+        }
+
+        .strip {
+            display: flex;
+            gap: 6vw;
+            padding: 0 22vw 0 14vw;
+            will-change: transform
+        }
+
+        .sl {
+            flex: 0 0 58vw;
+            max-width: 300px
+        }
+
+        .sl .ph {
+            aspect-ratio: 3/4;
+            border: 8px solid #f7f1e1;
+            box-shadow: 0 12px 30px #0005
+        }
+
+        .sl p {
+            margin-top: 12px;
+            color: #fff;
+            text-shadow: 0 1px 6px #0008
+        }
+
+        /* candle */
+        #candle {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            background: #05060a center/cover
+        }
+
+        #cv {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        #candle>div {
+            position: relative;
+            pointer-events: none
+        }
+
+        .lot {
+            position: absolute;
+            width: 34px;
+            pointer-events: none
+        }
+
+        .lot path {
+            fill: #f5b8c8;
+            stroke: #fff3;
+            stroke-width: .8
+        }
+
+        .lot circle {
+            fill: #ffd978
+        }
+
+        /* gallery */
+        .mas {
+            columns: 2;
+            column-gap: 8px;
+            max-width: 760px;
+            margin: 0 auto
+        }
+
+        @media(min-width:700px) {
+            .mas {
+                columns: 3
+            }
+        }
+
+        .mas .ph {
+            break-inside: avoid;
+            margin-bottom: 8px;
+            width: 100%;
+            border-radius: 3px;
+            cursor: pointer
+        }
+
+        #vw {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: #000e;
+            display: none;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            align-items: center
+        }
+
+        #vw.on {
+            display: flex
+        }
+
+        #vw .ph {
+            flex: 0 0 100%;
+            height: 80svh;
+            scroll-snap-align: center;
+            background-size: contain;
+            background-repeat: no-repeat
+        }
+
+        #vx {
+            position: fixed;
+            top: calc(10px + env(safe-area-inset-top, 0px));
+            right: 14px;
+            z-index: 71;
+            display: none;
+            background: #0008;
+            color: #fff;
+            border: 1px solid #fff5;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px
+        }
+
+        /* venue / gift / thanks */
+        .btn {
+            display: inline-block;
+            margin: 6px;
+            padding: 10px 20px;
+            border: 1px solid var(--gold);
+            border-radius: 99px;
+            color: var(--cream);
+            text-decoration: none;
+            font: 400 13px 'Kantumruy Pro';
+            background: #0003;
+            cursor: pointer
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 280px;
+            border: 0;
+            border-radius: 4px;
+            margin: 16px auto;
+            display: block;
+            filter: sepia(.25) saturate(.8)
+        }
+
+        .qr {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center
+        }
+
+        .qr .ph {
+            width: min(60vw, 220px);
+            aspect-ratio: 1;
+            background-color: #fff;
+            color: #777
+        }
+
+        .cdl {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin: 24px 0
+        }
+
+        .cdl i {
+            display: block;
+            width: 14px;
+            height: 56px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #d9c9a0, #fff4d2, #d9c9a0);
+            position: relative
+        }
+
+        .cdl i::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -22px;
+            width: 12px;
+            height: 22px;
+            margin-left: -6px;
+            border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+            background: radial-gradient(#fff6c8, #ffb43a 60%, #0000);
+            transform: scale(0);
+            transform-origin: bottom;
+            animation: fk .35s infinite alternate
+        }
+
+        .cdl i.lit::before {
+            transform: scale(1)
+        }
+
+        @keyframes fk {
+            to {
+                filter: brightness(1.25)
+            }
+        }
+
+        .sh svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: -4px;
+            margin-right: 6px;
+            fill: var(--cream)
+        }
+
+        footer {
+            padding: 18px;
+            text-align: center;
+            font-size: 12px;
+            color: #f0f0f0;
+            background: #07080500
+        }
+
+        footer a {
+            color: #cfd6df
+        }
+
+        @media (max-height:560px) {
+
+            .en,
+            .scroll,
+            .t1s,
+            .crest {
+                display: none
+            }
+
+            #cover .lw {
+                width: min(60vw, 320px, 26svh)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .shimmer,
+            .hint,
+            .mq span {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body class="lock">
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <symbol id="crest" viewBox="0 0 60 50">
+                <path d="M30 46 L8 22 M30 46 L16 14 M30 46 L24 9 M30 46 L36 9 M30 46 L44 14 M30 46 L52 22" />
+                <path d="M6 24 Q30 -6 54 24" />
+                <path d="M22 46 H38" />
+            </symbol>
+            <symbol id="corner" viewBox="0 0 100 100">
+                <path d="M4 4 H62 M4 4 V62" />
+                <path d="M12 12 C34 10 44 22 42 38 C40 28 30 26 24 30 C30 34 28 42 20 42 C12 42 10 30 18 26" />
+                <path d="M12 12 C10 34 22 44 38 42" />
+            </symbol>
+        </defs>
+    </svg>
+    <template id="logo">
+        <div class="lw">
+            <div class="logo"><span class="n a foil shimmer" data-g></span>
+                <svg class="fl" viewBox="0 0 200 28">
+                    <path pathLength="1" d="M2 15 C36 3 66 27 96 15" />
+                    <path pathLength="1" d="M104 15 C134 3 164 27 198 15" />
+                    <path class="hr"
+                        d="M100 22 C92 15 91 9 96 8 C98 8 100 10 100 11 C100 10 102 8 104 8 C109 9 108 15 100 22Z" />
+                    <g class="bf" transform="translate(150,6)">
+                        <path
+                            d="M0 4 C-5 -4 -11 0 -8 6 C-6 10 -1 8 0 4 C-1 10 -6 14 -2 15 C1 15 1 8 0 4 C1 8 1 15 2 15 C6 14 1 10 0 4 C1 8 6 10 8 6 C11 0 5 -4 0 4Z" />
+                    </g>
+                </svg>
+                <span class="n b foil shimmer" data-b></span>
+            </div>
+        </div>
+    </template>
+
+    <div id="bar"><span class="nm foil" id="barnm"></span>
+        <div><button id="lang">EN</button><button id="mus" aria-label="music">♪</button></div>
+    </div>
+
+    <main>
+        <section id="cover" class="dark">
+            <svg class="corner c1" viewBox="0 0 100 100">
+                <use href="#corner" />
+            </svg>
+            <svg class="corner c2" viewBox="0 0 100 100">
+                <g transform="translate(100,0) scale(-1,1)">
+                    <use href="#corner" />
+                </g>
+            </svg>
+            <svg class="corner c3" viewBox="0 0 100 100">
+                <g transform="translate(0,100) scale(1,-1)">
+                    <use href="#corner" />
+                </g>
+            </svg>
+            <svg class="corner c4" viewBox="0 0 100 100">
+                <g transform="translate(100,100) scale(-1,-1)">
+                    <use href="#corner" />
+                </g>
+            </svg>
+            <svg class="crest rv" viewBox="0 0 60 50">
+                <use href="#crest" />
+            </svg>
+            <div class="rv">
+                <div class="t1 foil" data-i="welcome"></div>
+                <div class="t1s">The Wedding Invitation</div>
+            </div>
+            <div class="rv gb">
+                <div class="gi" data-i="inv"></div>
+                <div class="gn foil" id="guest"></div>
+            </div>
+            <div class="date rv" id="dRow"></div>
+            <div class="rv"><span id="lunar"></span><br><span id="vname"></span></div>
+            <div class="lg"></div>
+            <div class="rv">
+                <div class="en" id="enNames"></div>
+            </div>
+            <div class="scroll rv">scroll</div>
+        </section>
+
+        <section class="paper" id="words">
+            <h2 class="foil" data-i="blessTitle"></h2>
+            <p class="words" data-i="words"></p>
+            <div class="arch ph" data-ph="arch">photo</div>
+            <div class="par">
+                <div>
+                    <h3 data-i="gPar"></h3>
+                    <p id="gp"></p>
+                </div>
+                <div>
+                    <h3 data-i="bPar"></h3>
+                    <p id="bp"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cream" id="couple">
+            <h2 style="color:#2f5d85" data-i="couple"></h2>
+            <div class="pair">
+                <div>
+                    <div class="frame ph" data-ph="groom">photo</div><small data-i="groom"></small>
+                    <div class="nmk" id="gn"></div>
+                    <p id="gp2"></p>
+                </div>
+                <div>
+                    <div class="frame ph" data-ph="bride">photo</div><small data-i="bride"></small>
+                    <div class="nmk" id="bn"></div>
+                    <p id="bp2"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="dark" id="cdown">
+            <div class="mq"><span>សិរីសួស្តីមង្គល · សិរីសួស្តីមង្គល · សិរីសួស្តីមង្គល · សិរីសួស្តីមង្គល ·</span></div>
+            <h2 class="foil" data-i="cdT" style="position:relative"></h2>
+            <div id="cd"></div>
+        </section>
+
+        <section class="paper" id="prog">
+            <h2 class="foil" data-i="prog"></h2>
+            <div class="pg">
+                <div class="thread"><i></i></div>
+                <div id="pgl"></div>
+            </div>
+        </section>
+
+        <section id="story">
+            <h2 data-i="story"></h2>
+            <div class="strip" id="strip"></div>
+        </section>
+
+        <section id="candle"><canvas id="cv"></canvas>
+            <div>
+                <h2 class="foil" data-i="candle"></h2>
+                <p data-i="touch"></p>
+            </div>
+        </section>
+
+        <section class="dark" id="gal">
+            <h2 class="foil" data-i="gal"></h2>
+            <div class="mas" id="mas"></div>
+        </section>
+        <div id="vw"></div><button id="vx">✕</button>
+
+        <section class="paper" id="venue"><svg class="crest" viewBox="0 0 60 50">
+                <use href="#crest" />
+            </svg>
+            <h2 class="foil" id="vn"></h2>
+            <p id="va"></p>
+            <div id="map"></div>
+            <a class="btn" id="gm" target="_blank" rel="noopener" data-i="openMap"></a><a class="btn" id="ics"
+                data-i="cal"></a>
+        </section>
+
+        <section class="cream" id="gift">
+            <h2 style="color:#2f5d85" data-i="gift"></h2>
+            <div class="qr" id="qr"></div>
+        </section>
+
+        <section class="dark" id="thanks">
+            <div class="cdl"><i></i><i></i><i></i><i></i><i></i></div>
+            <h2 class="foil" data-i="thanks"></h2>
+            <div class="lg" style="max-width:300px;margin:10px auto 24px"></div>
+            <div class="sh"><a class="btn" id="stg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M21.5 3.5 2.6 10.8c-.9.4-.9 1.1 0 1.4l4.8 1.5 1.9 5.7c.2.6.5.7 1 .3l2.7-2.2 4.7 3.5c.9.5 1.5.2 1.7-.9l3-16.6c.3-1.3-.5-1.8-1.4-1.4zM8.3 13.2l9.8-6.2c.5-.3.9-.1.5.2l-8 7.2-.3 3.4z" />
+                    </svg><span data-i="shTg"></span></a>
+                <a class="btn" id="sms" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.4 2 2 6.2 2 11.4c0 2.9 1.4 5.5 3.600 7.200V22l3.300-1.800c.9.3 1.900.4 3.100.4 5.600 0 10-4.200 10-9.400S17.600 2 12 2zm1 12.600-2.600-2.700-5 2.700 5.500-5.800 2.600 2.700 5-2.700z" />
+                    </svg><span data-i="shMs"></span></a>
+                <a class="btn" id="sfb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M13.500 22v-8.200h2.800l.4-3.200h-3.200V8.600c0-.9.300-1.500 1.600-1.500h1.700V4.200c-.3 0-1.300-.1-2.500-.1-2.500 0-4.200 1.500-4.200 4.300v2.400H7.300v3.200h2.800V22z" />
+                    </svg><span data-i="shFb"></span></a>
+                <a class="btn" id="scp"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M10.600 13.400a4 4 0 0 0 5.600 0l3-3a4 4 0 0 0-5.700-5.700l-1.300 1.300 1.400 1.400 1.300-1.300a2 2 0 1 1 2.900 2.900l-3 3a2 2 0 0 1-2.800 0zm2.800-2.800a4 4 0 0 0-5.600 0l-3 3a4 4 0 0 0 5.700 5.700l1.300-1.300-1.400-1.400-1.300 1.300a2 2 0 1 1-2.900-2.900l3-3a2 2 0 0 1 2.800 0z" />
+                    </svg><span data-i="shCp"></span></a>
+            </div>
+            <footer>Design inspired by Someth Phay · <a href="https://somethphay.me" target="_blank"
+                    rel="noopener">somethphay.me</a></footer>
+        </section>
+    </main>
+
+    <section id="env">
+        <h1><span class="foil" data-i="welcome"></span><small>The Wedding Invitation</small></h1>
+        <button id="enter" data-i="tap"></button>
+    </section>
+    <div id="veil"></div><audio id="au" loop></audio>
+
+    <script>
+        /* =============== EDIT YOUR DETAILS HERE =============== */
+        const C = {
+            groom: { short: { km: 'ស័រ', en: 'Sor' }, full: { km: 'ដាវ ថាយស័រ', en: 'ThaySor' }, father: 'ដាវ រិន', mother: 'ម៉ម ប៉ហ័ង' },
+            bride: { short: { km: 'ស៊ីម', en: 'Sim' }, full: { km: 'ស្រ៊ុន ណៃស៊ីម', en: 'NaiSim' }, father: '[ឪពុកកូនក្រមុំ]', mother: '[ម្តាយកូនក្រមុំ]' },
+            date: '2027-04-11T07:00:00',               // time is a placeholder: set your real start time
+            lunar: { km: '[ត្រូវនឹង ថ្ងៃទី… ខែ… ឆ្នាំ…]', en: '[Khmer lunar date]' },
+            venue: { km: '[ឈ្មោះទីកន្លែង]', en: '[Venue name]', addr: '[address]', lat: null, lng: null }, // put numbers, e.g. lat:11.55, lng:104.92
+            program: [{ t: '[៦:៣០]', km: 'ហែជំនូន', en: 'Procession' }, { t: '[00:00]', km: '[កម្មវិធី]', en: '[Ritual]' }, { t: '[00:00]', km: '[កម្មវិធី]', en: '[Ritual]' }, { t: '[00:00]', km: '[កម្មវិធី]', en: '[Ritual]' }],
+            story: [{ km: '[ពាក្យពេចន៍ ១]', en: '[caption 1]' }, { km: '[ពាក្យពេចន៍ ២]', en: '[caption 2]' }, { km: '[ពាក្យពេចន៍ ៣]', en: '[caption 3]' }],
+            photos: { cover: '', arch: '', groom: '', bride: '', candle: '', story: ['', '', ''], gallery: [] },  // e.g. 'img/arch.webp'
+            qr: [{ label: 'ABA', src: '' }],                 // e.g. {label:'ABA',src:'img/aba.png'}
+            guestDefault: { km: 'លោក សម្បត្តិ និង ភរិយា', en: 'Honored Guest' },  // shown when the link has no ?guest=name
+            music: 'audio/OLICA - ភ្ជាប់និស្ស័យ - NISAI (ft. KZ) Long & Chan (Official Lyric Video).mp3'                                   // e.g. 'audio/song.mp3'
+        };
+        const T = {
+            km: { welcome: 'សិរីសួស្តីអាពាហ៍ពិពាហ៍', inv: 'សូមគោរពអញ្ជើញ', tap: 'ចុចចូល', blessTitle: 'ពិធីអាពាហ៍ពិពាហ៍', words: 'យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ លោក លោកស្រី អ្នកនាងកញ្ញា និងភ្ញៀវកិត្តិយសទាំងអស់ មេត្តាអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយសក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល និងសុភមង្គលដល់គូស្វាមីភរិយាថ្មី​​​​​​​។​ វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ថ្លៃថ្លាបំផុតសម្រាប់ក្រុមគ្រួសារយើងខ្ញុំ', gPar: 'មាតាបិតាកូនកំលោះ', bPar: 'មាតាបិតាកូនក្រមុំ', mr: 'លោក', mrs: 'និងលោកស្រី', couple: 'កូនកំលោះ និង កូនក្រមុំ', groom: 'កូនកំលោះ', bride: 'កូនក្រមុំ', cdT: 'រាប់ថយក្រោយ', u: ['ថ្ងៃ', 'ម៉ោង', 'នាទី', 'វិនាទី'], prog: 'កម្មវិធី', story: 'ដំណើរស្នេហា', candle: 'ពន្លឺទៀន', touch: 'ប៉ះទឹក ដើម្បីអណ្តែតគោម', gal: 'រូបភាព', openMap: 'បើក Google Maps', cal: 'រក្សាទុកក្នុងប្រតិទិន', gift: 'ចំណងដៃ', thanks: 'សូមអរគុណ', shTg: 'ផ្ញើតាម Telegram', shMs: 'ផ្ញើតាម Messenger', shFb: 'ចែករំលែកតាម Facebook', shCp: 'ចម្លងតំណភ្ជាប់', day: ['អាទិត្យ', 'ច័ន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហស្បតិ៍', 'សុក្រ', 'សៅរ៍'], mon: ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'], dl: ['ថ្ងៃ', 'ទី', 'ខែ', 'ឆ្នាំ'], lang: 'EN' },
+            en: { welcome: 'The Wedding Invitation', inv: 'You are warmly invited', tap: 'Tap to enter', blessTitle: 'Wedding Ceremony', words: '[Your invitation words…] …to bless this joyful union…', gPar: "Groom's parents", bPar: "Bride's parents", mr: 'Mr.', mrs: 'and Mrs.', couple: 'The Couple', groom: 'Groom', bride: 'Bride', cdT: 'Countdown', u: ['Days', 'Hours', 'Min', 'Sec'], prog: 'Programme', story: 'Our Story', candle: 'Candlelight', touch: 'Touch the water to float a lantern', gal: 'Gallery', openMap: 'Open Google Maps', cal: 'Save to Calendar', gift: 'Wedding Gift', thanks: 'Thank You', shTg: 'Send via Telegram', shMs: 'Send via Messenger', shFb: 'Share on Facebook', shCp: 'Copy link', day: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], dl: ['Day', 'Date', 'Month', 'Year'], lang: 'ខ្មែរ' }
+        };
+        /* ========================================================= */
+        let L = 'km'; const G = (new URLSearchParams(location.search).get('guest') || '').slice(0, 60); const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+        const kh = s => L == 'km' ? String(s).replace(/\d/g, d => '០១២៣៤៥៦៧៨៩'[d]) : String(s);
+        const D = new Date(C.date), reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, S = reduce ? .3 : 1;
+        const ICON = ['<path d="M4 20h16M7 20V10l5-6 5 6v10"/>', '<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>', '<path d="M12 21s-7-5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 10-7 10z"/>', '<path d="M12 3v18M5 9c4 0 7-2 7-6 0 4 3 6 7 6M5 15c4 0 7-2 7-6 0 4 3 6 7 6"/>'];
+        function build() { // static pieces that depend on language
+            const t = T[L];
+            $$('[data-i]').forEach(e => { const v = t[e.dataset.i]; if (v) e.textContent = v });
+            $$('#guest,#guest2').forEach(e => e.textContent = G || C.guestDefault[L]);
+            $$('[data-g]').forEach(e => e.textContent = C.groom.full[L]); $$('[data-b]').forEach(e => e.textContent = C.bride.full[L]);
+            $('#barnm').textContent = C.groom.short[L] + ' ♥ ' + C.bride.short[L];
+            $('#enNames').textContent = C.groom.full.en + ' & ' + C.bride.full.en; $('#gn').textContent = C.groom.full[L]; $('#bn').textContent = C.bride.full[L];
+            const par = p => t.mr + ' ' + p.father + '<br>' + t.mrs + ' ' + p.mother;
+            $('#gp').innerHTML = $('#gp2').innerHTML = par(C.groom); $('#bp').innerHTML = $('#bp2').innerHTML = par(C.bride);
+            $('#dRow').innerHTML = [[t.dl[0], t.day[D.getDay()]], [t.dl[1], kh(D.getDate())], [t.dl[2], t.mon[D.getMonth()]], [t.dl[3], kh(D.getFullYear())]].map(a => `<div><small>${a[0]}</small><strong>${a[1]}</strong></div>`).join('');
+            $('#lunar').textContent = C.lunar[L]; $('#vname').textContent = C.venue[L]; $('#vn').textContent = C.venue[L]; $('#va').textContent = C.venue.addr;
+            $('#pgl').innerHTML = C.program.map((p, i) => `<div class="it"><div class="ic"><svg viewBox="0 0 24 24">${ICON[i % 4]}</svg></div><b>${kh(p.t)}</b>${p[L]}</div>`).join('');
+            $('#strip').innerHTML = C.story.map((s, i) => `<div class="sl"><div class="ph" data-ph="s${i}">photo</div><p>${s[L]}</p></div>`).join('');
+            $('#lang').textContent = t.lang; photos(); tick();
+        }
+        function photos() {
+            const P = C.photos; $$('[data-ph]').forEach(e => { const k = e.dataset.ph; const src = k[0] == 's' && k.length == 2 && !isNaN(k[1]) ? P.story[+k[1]] : P[k]; if (src) { e.style.backgroundImage = `url(${src})`; e.textContent = '' } });
+            $('#mas').innerHTML = (P.gallery.length ? P.gallery : [0, 1, 2, 3, 4, 5]).map((s, i) => `<div class="ph" data-gi="${i}" style="aspect-ratio:${[3, 4, 5, 4, 3, 4][i % 6]}/${[4, 5, 4, 3, 5, 3][i % 6]};${s ? `background-image:url(${s})` : ''}">${s ? '' : 'photo'}</div>`).join('');
+            if (P.candle) $('#candle').style.backgroundImage = `linear-gradient(#0008,#0008),url(${P.candle})`;
+        }
+        function tick() { const t = T[L], d = Math.max(0, D - Date.now()), v = [d / 864e5 | 0, d / 36e5 % 24 | 0, d / 6e4 % 60 | 0, d / 1e3 % 60 | 0]; $('#cd').innerHTML = v.map((n, i) => `<div><b>${kh(String(n).padStart(2, '0'))}</b><small>${t.u[i]}</small></div>`).join('') }
+        setInterval(tick, 1000);
+        // map, calendar, share
+        const V = C.venue; $('#map').innerHTML = V.lat != null ? `<iframe loading="lazy" src="https://maps.google.com/maps?q=${V.lat},${V.lng}&output=embed"></iframe>` : '<p style="opacity:.6">[Google Map: set lat / lng in the config]</p>';
+        $('#gm').href = V.lat != null ? `https://www.google.com/maps?q=${V.lat},${V.lng}` : 'https://www.google.com/maps';
+        const ymd = D.toISOString ? `${D.getFullYear()}${String(D.getMonth() + 1).padStart(2, '0')}${String(D.getDate()).padStart(2, '0')}` : '';
+        $('#ics').href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:wedding-${ymd}@invite\r\nDTSTART;VALUE=DATE:${ymd}\r\nSUMMARY:${C.groom.full.en} & ${C.bride.full.en} Wedding\r\nLOCATION:${V.en} ${V.addr}\r\nEND:VEVENT\r\nEND:VCALENDAR`], { type: 'text/calendar' })); $('#ics').download = 'wedding.ics';
+        const U = encodeURIComponent(location.href.split('?')[0]); $('#stg').href = 'https://t.me/share/url?url=' + U; $('#sms').href = 'fb-messenger://share?link=' + U; $('#sfb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + U;
+        $('#scp').onclick = () => navigator.clipboard && navigator.clipboard.writeText(location.href.split('?')[0]);
+        $('#qr').innerHTML = C.qr.map(q => q.src ? `<div><img src="${q.src}" style="width:min(60vw,220px);display:block;margin:auto" alt="${q.label}"><a class="btn" href="${q.src}" download>Save QR</a></div>` : `<div><div class="ph">[QR ${q.label}]</div></div>`).join('');
+        // logos
+        $$('.lg').forEach(e => e.appendChild($('#logo').content.cloneNode(true)));
+        build();
+        $('#lang').onclick = () => { L = L == 'km' ? 'en' : 'km'; document.documentElement.lang = L; build(); ScrollTrigger.refresh() };
+        // music
+        const au = $('#au'); if (C.music) au.src = C.music; $('#mus').onclick = () => { au.paused ? au.play().catch(() => { }) : au.pause() };
+        // gallery viewer
+        $('#mas').onclick = e => { const g = e.target.dataset.gi; if (g == null) return; const P = C.photos.gallery; if (!P.length) return; $('#vw').innerHTML = P.map(s => `<div class="ph" style="background-image:url(${s})"></div>`).join(''); $('#vw').classList.add('on'); $('#vx').style.display = 'block'; $('#vw').scrollLeft = innerWidth * g };
+        $('#vx').onclick = () => { $('#vw').classList.remove('on'); $('#vx').style.display = 'none' };
+        // enter screen
+        $('#enter').onclick = () => { $('#enter').onclick = null; if (C.music) au.play().catch(() => { }); gsap.to('#env', { opacity: 0, duration: .7 * S, onComplete: start }) };
+        function start() {
+            $('#env').style.display = 'none'; document.body.classList.remove('lock'); scrollTo(0, 0); $('#bar').classList.add('on');
+            const c = $('#cover'); gsap.timeline({ defaults: { ease: 'power3.out' } })
+                .from(c.querySelectorAll('.corner'), { opacity: 0, scale: .85, duration: 1.2, stagger: .1 }, 0).from(c.querySelectorAll('.rv'), { opacity: 0, y: 14, duration: 1, stagger: .18 }, .2)
+                .fromTo(c.querySelectorAll('.logo .n'), { clipPath: 'inset(-40% 110% -40% -10%)' }, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.1, stagger: .35, ease: 'power2.inOut', clearProps: 'clipPath' }, .5)
+                .fromTo(c.querySelectorAll('.logo .fl path[pathLength]'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power1.inOut' }, .9)
+                .from(c.querySelector('.logo .hr'), { scale: 0, transformOrigin: '50% 70%', duration: .6, ease: 'back.out(3)' }, 1.7).from(c.querySelector('.logo .bf'), { x: -90, y: 30, rotation: -30, opacity: 0, duration: 1.1 }, 1.5);
+            scrollFx();
+        }
+        addEventListener('scroll', () => $('#bar').classList.toggle('sc', scrollY > 40), { passive: true });
+        function scrollFx() {
+            gsap.registerPlugin(ScrollTrigger);
+            // programme: thread draws, icons light
+            gsap.to('.thread i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.pg', start: 'top 70%', end: 'bottom 60%', scrub: .6 } });
+            $$('.it').forEach(it => ScrollTrigger.create({ trigger: it, start: 'top 65%', onEnter: () => it.classList.add('on'), onLeaveBack: () => it.classList.remove('on') }));
+            // story: pinned sideways strip, day to dusk
+            const st = $('#strip'), dist = () => st.scrollWidth - innerWidth;
+            gsap.timeline({ scrollTrigger: { trigger: '#story', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } })
+                .to(st, { x: () => -dist(), ease: 'none' }, 0).to('#story', { background: 'linear-gradient(#f2b27b,#3b2f55)', ease: 'none' }, 0);
+            // couple + invitation reveals (each different)
+            gsap.from('.arch', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'power3.out', scrollTrigger: '.arch' });
+            gsap.from('.frame', { scale: .9, opacity: 0, duration: 1.2, stagger: .2, ease: 'back.out(1.4)', scrollTrigger: '.pair' });
+            // thanks: candles light one by one
+            ScrollTrigger.create({ trigger: '.cdl', start: 'top 80%', once: true, onEnter: () => $$('.cdl i').forEach((c, i) => setTimeout(() => c.classList.add('lit'), i * 450)) });
+            ripples();
+        }
+        // candlelight water ripples + lotus lanterns
+        function ripples() {
+            const cv = $('#cv'), x = cv.getContext('2d'), sec = $('#candle'); let R = [], vis = false, w = 0, h = 0;
+            const fit = () => { w = cv.width = sec.clientWidth; h = cv.height = sec.clientHeight }; new ResizeObserver(fit).observe(sec); fit();
+            new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop() }).observe(sec);
+            function loop() { if (!vis) return; x.clearRect(0, 0, w, h); R = R.filter(r => r.a > .02); R.forEach(r => { r.r += 1.6; r.a *= .972; x.strokeStyle = `rgba(255,226,160,${r.a})`; x.lineWidth = 1.5; x.beginPath(); x.ellipse(r.x, r.y, r.r, r.r * .45, 0, 0, 7); x.stroke() }); requestAnimationFrame(loop) }
+            sec.addEventListener('pointerdown', e => {
+                const b = sec.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; R.push({ x: px, y: py, r: 4, a: .8 }, { x: px, y: py, r: 0, a: .5 });
+                const l = document.createElement('div'); l.className = 'lot'; l.style.cssText = `left:${px - 17}px;top:${py - 10}px`; l.innerHTML = '<svg viewBox="0 0 40 28"><path d="M20 4C14 10 14 18 20 24 26 18 26 10 20 4zM6 12c6 0 12 4 14 12-7 0-13-4-14-12zM34 12c-6 0-12 4-14 12 7 0 13-4 14-12z"/><circle cx="20" cy="22" r="3"/></svg>'; sec.appendChild(l);
+                gsap.fromTo(l, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .8 }).to(l, { y: -h * .35, x: (Math.random() - .5) * 60, opacity: 0, duration: 6, ease: 'sine.in', onComplete: () => l.remove() }, 0.4)
+            })
+        }
+    </script>
+</body>
+
+</html>
